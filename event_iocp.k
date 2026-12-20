@@ -1,7 +1,7 @@
 namespace event_iocp;
 
 import std;
-import .internal.core;
+import .internal.event_iocp_core;
 
 struct IocpPort {
     closed: bool   = false,
@@ -30,7 +30,7 @@ fn post_completion(p: IocpPort&, key: i64, transferred: i64) -> i64 {
     if p.closed || key <= 0 || transferred < 0 || p.len >= p.cap { return 2; }
     p.keys[p.tail] = key;
     p.bytes[p.tail] = transferred;
-    p.tail = core::next_idx(p.tail, p.cap);
+    p.tail = event_iocp_core::next_idx(p.tail, p.cap);
     p.len += 1;
     return 0;
 }
@@ -41,7 +41,7 @@ fn next_completion(p: IocpPort&) -> CompletionPacket {
     }
     let k = p.keys[p.head];
     let b = p.bytes[p.head];
-    p.head = core::next_idx(p.head, p.cap);
+    p.head = event_iocp_core::next_idx(p.head, p.cap);
     p.len -= 1;
     return CompletionPacket { ok: true, rc: 0, key: k, transferred: b };
 }

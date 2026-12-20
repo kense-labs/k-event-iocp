@@ -1,4 +1,4 @@
-namespace core;
+namespace event_iocp_core;
 
 import std;
 

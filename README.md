@@ -1,6 +1,6 @@
 # k-event-iocp
 
-K1085 · 完成端口后端 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1085 · 完成端口后端 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 完成端口（IOCP）队列模型，按 FIFO 弹出完成包并校验端口未关闭及完成键非零。
 
@@ -11,7 +11,7 @@ K1085 · 完成端口后端 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import event_iocp;`：
 
 ```sh
-k add kense-labs/k-event-iocp --version "^0.1.0"
+k add kense-labs/k-event-iocp --version "^0.1.1"
 k lock
 k audit
 ```
